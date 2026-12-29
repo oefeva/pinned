@@ -787,13 +787,13 @@ function login(pass,quiet){
   S.pass=pass;
   return api("login").then(()=>{
     S.isMod=true;ls.set("zk-pass",pass);renderAll();
-    if(!quiet){closePanel();toast("Ты вошла как модератор")}
+    if(!quiet){closePanel();toast("Режим модератора включен")}
   }).catch(e=>{
     S.pass=null;S.isMod=false;ls.del("zk-pass");renderAll();
     if(!quiet)toast(e.message||"Не получилось войти");
   });
 }
-function logout(msg=true){S.pass=null;S.isMod=false;ls.del("zk-pass");if(S.open&&S.open.type!=="rules")closePanel();renderAll();if(msg)toast("Ты вышла из режима модератора")}
+function logout(msg=true){S.pass=null;S.isMod=false;ls.del("zk-pass");if(S.open&&S.open.type!=="rules")closePanel();renderAll();if(msg)toast("Режим модератора выключен")}
 
 document.addEventListener("submit",async e=>{
   e.preventDefault();

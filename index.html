@@ -247,6 +247,8 @@ input[type=checkbox]:focus-visible{outline:none;border-color:var(--marker);box-s
 .scheme{margin:0;display:flex;flex-direction:column;gap:8px}
 .rules>h4:first-child{margin-top:0}
 .nw{white-space:nowrap}
+.sechd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.sechd h3{margin:0!important}
 /* занятые слоты — заполненные карточки, свободные — пустые рамки */
 :root{--cell-fill:#E6E9EE;--cell-line:#C9CED6}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--cell-fill:#2B3037;--cell-line:#3D444D}}
@@ -660,7 +662,7 @@ function renderCellPanel(full){
     if(g.important)flags.push(`<span class="flag imp">дата важна</span>`);
     if(g.pinned)flags.push(`<span class="flag ok">✓ закреплено в конфиге</span>`);
     if(!g.url&&diff>=0&&diff<=LINK_DAYS)flags.push(`<span class="flag warn">ротация скоро, ссылки нет</span>`);
-    info+=`<div class="sec"><h3>Сейчас в слоте</h3><div class="now ${g.state}${g.fixed?" fixed":""}${g.url?" copy":""}"${g.url?` data-act="copyslug" data-u="${esc(g.url)}" title="Нажми, чтобы скопировать слаг"`:""}>
+    info+=`<div class="sec"><div class="sechd"><h3>Сейчас в слоте</h3>${S.isMod?`<button class="btn small danger" type="button" data-act="free" data-id="${id}">Очистить слот</button>`:""}</div><div class="now ${g.state}${g.fixed?" fixed":""}${g.url?" copy":""}"${g.url?` data-act="copyslug" data-u="${esc(g.url)}" title="Нажми, чтобы скопировать слаг"`:""}>
       <div class="row">${chip(g.rubric)||'<span class="chip none">ИД или редакция не указаны</span>'}${flags.join("")}</div>
       ${g.url?(isUrl(g.url)?`<div class="urlrow"><span class="url">${esc(g.url)}</span><a class="open" data-act="open" href="${esc(g.url)}" target="_blank" rel="noopener">открыть ↗</a></div>`:`<span class="url">слаг: ${esc(g.url)}</span>`):`<span class="muted">Занято, ссылку еще не принесли</span>`}
       ${g.note?`<div>${esc(g.note)}</div>`:""}
@@ -683,7 +685,7 @@ function renderCellPanel(full){
       <label class="f"><span>Заметка</span><input type="text" id="m-note" value="${esc(v.note||"")}" placeholder="Все, что нам нужно знать"></label>
       <label class="chk"><input type="checkbox" id="m-fixed"${v.fixed?" checked":""}> Фикс: закреп привязан к дате, не переносить</label>
       <label class="chk"><input type="checkbox" id="m-pinned"${v.pinned?" checked":""}> Закреплено в конфиге clio-frontpage</label>
-      <div class="acts"><button class="btn primary" type="submit">Сохранить слот</button>${g?`<button class="btn danger" type="button" data-act="free" data-id="${id}">Освободить</button>`:""}</div>
+      <div class="acts"><button class="btn primary" type="submit">Сохранить слот</button>${g?`<button class="btn danger" type="button" data-act="free" data-id="${id}">Очистить слот</button>`:""}</div>
       <p class="hint">Без ссылки слот считается занятым и подсвечивается красным за сутки до закрепа.</p>
     </form>`;
   }
@@ -804,7 +806,7 @@ document.addEventListener("submit",async e=>{
     const id=S.open.id,[date,col]=id.split("_"),old=S.grid.get(id);
     const rubric=$("#m-rubric").value,url=val("m-url"),note=val("m-note"),fixed=$("#m-fixed").checked,pinned=$("#m-pinned").checked;
     if(!rubric&&!url&&!note&&!fixed){
-      if(old)await run(()=>api("free",{id}),"Слот освобожден");else toast("Заполни хотя бы редакцию или ссылку");
+      if(old)await run(()=>api("free",{id}),"Слот очищен");else toast("Заполни хотя бы редакцию или ссылку");
       renderPanel(true);return;
     }
     await run(()=>api("saveCell",{doc:{date,col,rubric,url,note,fixed,pinned}}),"Слот сохранен");
@@ -838,6 +840,7 @@ document.addEventListener("click",e=>{
     openPanel({type:"cell",id:el.dataset.id});
   }
   else if(a==="close")closePanel();
+  else if(a==="free"&&!el.dataset.sure){el.dataset.sure="1";const t=el.textContent;el.textContent="Точно очистить?";setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.textContent=t}},3000)}
   else if(a==="copyslug"){const sl=lastSlug(el.dataset.u);try{navigator.clipboard.writeText(sl).then(()=>toast("Слаг скопирован: "+sl),()=>toast("Не получилось скопировать"))}catch(err){toast("Не получилось скопировать")}}
   else if(a==="more"){S.shownMonths++;renderBoard()}
   else if(a==="allmonths"){S.shownMonths=99;renderBoard()}
@@ -853,7 +856,7 @@ document.addEventListener("click",e=>{
   else if(a==="applyurl")run(()=>api("applyUrl",{rid}),"Ссылка в слоте обновлена");
   else if(a==="seturl"){const url=val("u-"+rid);if(!url){toast("Вставь ссылку или слаг");return}run(()=>api("setReqUrl",{rid,url,token:S.tokens[rid]}),"Ссылка добавлена в заявку").then(()=>renderPanel(true))}
   else if(a==="withdraw")run(()=>api("withdraw",{rid,token:S.tokens[rid]}),"Заявка отозвана");
-  else if(a==="free")run(()=>api("free",{id:el.dataset.id}),"Слот освобожден").then(()=>renderPanel(true));
+  else if(a==="free")run(()=>api("free",{id:el.dataset.id}),"Слот очищен").then(()=>renderPanel(true));
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.open)closePanel()});
 $("#fRubric").addEventListener("change",e=>{S.rubric=e.target.value;savePrefs();renderBoard()});

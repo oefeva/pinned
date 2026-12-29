@@ -49,6 +49,12 @@ a{color:inherit}
 :root[data-theme="dark"]{--mark-from:78%}
 .brand p{margin:6px 0 0;color:var(--muted);font-size:13px}
 .brand p b{font-family:var(--f-mono);font-weight:500;color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:4px}
+.foot .who{justify-content:flex-start}
+.foot #inboxBtn{height:38px;padding:0 8px 0 14px;gap:10px;border-radius:10px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);font-size:13px;font-weight:600}
+.foot #inboxBtn:hover{border-color:var(--ink);background:var(--surface)}
+.foot #inboxBtn .count{background:var(--marker);color:var(--marker-ink);font-weight:700}
+.foot #inboxBtn .count.zero{background:var(--surface-2);color:var(--muted)}
 .who{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 @media (max-width:720px){.top>.who{justify-content:flex-start}}
 #themeBtn{width:38px;height:38px;padding:0;font-size:16px;border-radius:10px}
@@ -111,7 +117,7 @@ a{color:inherit}
 table{border-collapse:separate;border-spacing:0;width:100%;min-width:1180px}
 thead th{position:sticky;z-index:3;background:var(--surface);text-align:left;font-weight:600}
 thead tr.g th{font-family:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;top:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 10px 4px;border-bottom:0}
-thead tr.g th span{display:block;border-top:2px solid var(--ink);padding-top:6px}
+thead tr.g th span{display:block;border-top:1px solid var(--line-strong);padding-top:6px}
 thead tr.c th{top:34px;padding:4px 10px 10px;border-bottom:1px solid var(--line-strong);font-size:13px}
 thead th.dcol{left:0;z-index:4}
 th.dcol,td.dcol{position:sticky;left:0;background:var(--surface);z-index:2;width:118px;min-width:118px;border-right:1px solid var(--line)}
@@ -160,6 +166,15 @@ tr.past{opacity:.55}
 .note{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 .skel td{height:72px}
+tr.more td{padding:16px 12px 20px;border-bottom:0;height:auto}
+.morebar{position:sticky;left:12px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px}
+.morebtn{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 18px 0 16px;border-radius:12px;border:1.5px dashed var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;transition:border-color .12s,background .12s}
+.morebtn:hover{border-color:var(--ink);border-style:solid;background:var(--marker-soft)}
+.morebtn .mm{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.morebtn b{font:700 15px/1 var(--f-display)}
+.morebtn .mf{font-size:13px;color:var(--muted)}
+.morebtn .arr{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--marker);color:var(--marker-ink);font-weight:700;transition:transform .15s}
+.morebtn:hover .arr{transform:translateY(2px)}
 .empty{padding:40px 20px;text-align:center;color:var(--muted)}
 
 /* side panel */
@@ -167,6 +182,10 @@ tr.past{opacity:.55}
 .scrim.on{opacity:1;pointer-events:auto}
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--surface);z-index:21;box-shadow:var(--shadow);transform:translateX(102%);transition:transform .22s ease;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .panel.on{transform:none}
+.scrim{transition:opacity .32s ease}
+.panel{transition:transform .42s cubic-bezier(.22,1,.36,1),box-shadow .42s ease}
+.panel.on .pb{animation:pbIn .42s cubic-bezier(.22,1,.36,1) .08s both}
+@keyframes pbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .ph{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px 14px;border-bottom:1px solid var(--line)}
 .ph .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .ph h2{margin:4px 0 0;font:700 19px/1.2 var(--f-display);text-wrap:balance}
@@ -204,6 +223,12 @@ tr.past{opacity:.55}
 .f input:focus,.f select:focus,.f textarea:focus,.inl input:focus{outline:none;border-color:var(--marker);box-shadow:0 0 0 3px color-mix(in srgb,var(--marker) 35%,transparent)}
 .chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;cursor:pointer}
 .chk input{margin-top:3px}
+.secret{-webkit-text-security:disc;text-security:disc;letter-spacing:.08em}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:18px;height:18px;margin:0;border:1.5px solid var(--line-strong);border-radius:5px;background:var(--surface) center/12px 12px no-repeat;cursor:pointer;transition:background-color .15s,border-color .15s,box-shadow .15s}
+.chk input[type=checkbox]{margin-top:1px}
+input[type=checkbox]:hover{border-color:var(--ink)}
+input[type=checkbox]:checked{background-color:var(--marker);border-color:var(--marker);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.6l3 3L12.8 4.6' fill='none' stroke='%2314171B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+input[type=checkbox]:focus-visible{outline:none;border-color:var(--marker);box-shadow:0 0 0 3px color-mix(in srgb,var(--marker) 35%,transparent)}
 .hint{font-size:12px;color:var(--muted)}
 .limit{font-size:13px;line-height:1.45;padding:10px 12px;border-radius:9px;background:var(--warn-soft);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent)}
 .form .acts{display:flex;gap:8px;flex-wrap:wrap}
@@ -215,8 +240,44 @@ tr.past{opacity:.55}
 .tabs button{all:unset;cursor:pointer;padding:8px 10px;font-weight:600;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--ink)}
 .rules{font-size:14px;line-height:1.55;max-width:62ch}
-.rules ul{padding-left:18px;margin:6px 0}
+.rules ul{list-style:none;padding-left:0;margin:6px 0}
 .rules li{margin:4px 0}
+.rules h4{margin:18px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.schemes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:4px 0 6px}
+.scheme{margin:0;display:flex;flex-direction:column;gap:8px}
+.rules>h4:first-child{margin-top:0}
+.nw{white-space:nowrap}
+/* занятые слоты — заполненные карточки, свободные — пустые рамки */
+:root{--cell-fill:#E6E9EE;--cell-line:#C9CED6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--cell-fill:#2B3037;--cell-line:#3D444D}}
+:root[data-theme="dark"]{--cell-fill:#2B3037;--cell-line:#3D444D}
+.cell.held{background:repeating-linear-gradient(-45deg,var(--hatch) 0 3px,transparent 3px 8px),var(--cell-fill);border-color:var(--cell-line)}
+.cell.held .note{color:var(--muted)}
+.cell.free .lbl{opacity:0;transition:opacity .12s}
+.cell.free:hover .lbl,.cell.free:focus-visible .lbl{opacity:1}
+.now.copy{cursor:pointer;transition:border-color .12s}
+.now.copy:hover{border-color:var(--ink)}
+.now .urlrow{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.now .url{font:13px/1.4 var(--f-mono);word-break:break-all}
+.now .open{font-size:12px;color:var(--muted);white-space:nowrap}
+.now .open:hover{color:var(--ink)}
+a.tg{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+a.tg:hover{text-decoration-color:currentColor}
+.rules p,.rules li{margin:0 0 12px}
+.rules ul{margin:0 0 12px}
+.rules li:last-child,.rules>p:last-child{margin-bottom:0}
+.rules h4{margin:22px 0 8px}
+.rules .schemes{margin:0 0 22px}
+.rules>p:last-child{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted)}
+.rules>p:last-child b{color:var(--ink)}
+.rules mark{background:var(--marker);color:var(--marker-ink);padding:0 3px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.schemes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.scheme .pg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px 26%;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+.scheme .pg i{display:block;aspect-ratio:246/240;border-radius:3px;background:var(--line)}
+.scheme .pg i.w{grid-column:1/-1;aspect-ratio:506/387}
+.scheme .pg i.hot{background:var(--marker)}
+.scheme figcaption{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.scheme figcaption b{color:var(--ink)}
 .rules p{margin:0 0 10px}
 
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-weight:500;opacity:0;transition:.2s;z-index:40;pointer-events:none;max-width:calc(100% - 32px)}
@@ -228,7 +289,7 @@ tr.past{opacity:.55}
   .board{max-height:none}
   .spacer{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}code{font-family:var(--f-mono);font-size:.95em}</style>
 </head>
@@ -239,19 +300,16 @@ tr.past{opacity:.55}
       <h1>Сетка закрепов <mark>на&nbsp;главной&nbsp;Т—Ж</mark></h1>
     </div>
     <div class="who">
+      <button class="btn" data-act="rules">Правила</button>
       <button class="btn small" id="themeBtn" data-act="theme" aria-label="Переключить тему">☾ Темная</button>
-      <div class="who" id="who"><span class="role">Подключаюсь…</span></div>
-      <button class="btn dark" id="inboxBtn" data-act="inbox">Заявки <span class="count zero" id="inboxCount">0</span></button>
     </div>
   </header>
 
   <div class="bar">
     <div class="seg" id="quarters" role="group" aria-label="Квартал"></div>
-    <div class="ctl"><select id="fRubric" aria-label="Редакция"><option value="">Все редакции</option></select></div>
+    <div class="ctl"><select id="fRubric" aria-label="Редакция"><option value="">Все ИД и редакции</option></select></div>
     <div class="ctl"><label><input type="checkbox" id="fFree"> Только свободные</label></div>
     <div class="ctl"><label><input type="checkbox" id="fPast"> Прошедшие даты</label></div>
-    <div class="spacer"></div>
-    <button class="btn" data-act="rules">Правила</button>
   </div>
 
   <div class="strip">
@@ -287,6 +345,11 @@ tr.past{opacity:.55}
       </tbody>
     </table>
   </div>
+
+  <div class="foot">
+    <div class="who" id="who"><span class="role">Подключаюсь…</span></div>
+    <button class="btn dark" id="inboxBtn" data-act="inbox">Заявки <span class="count zero" id="inboxCount">0</span></button>
+  </div>
 </div>
 
 <div class="scrim" id="scrim" data-act="close"></div>
@@ -307,7 +370,7 @@ tr.past{opacity:.55}
 // ВСТАВЬ СЮДА адрес веб-приложения Apps Script (заканчивается на /exec)
 const API_URL="https://script.google.com/macros/s/AKfycbyfMsZKK-zjSKusZTTyuqmrCRpX_4zPFXbI1B00F2Zv1fZ6Ea05URQx_P5CJLHiqYeV/exec";
 
-const RUBRICS=["🚗 Авто","👾 Безопасность","🗃️ Бизнес","🏙️ Город","🤰 Дети","✏️ Дневники трат","🍝 Едакция","🦥 Животные","💸 Инвестиции и Экономика","🗿 Интернет","🤝 Кто помогает","💊 Медицина","🧠 Мозг","🏠 Недвижимость","🎓 Образование","😎 Поп-культура","👩‍⚖️ Право","⚽ Спорт","📊 Статистика","⚙️ Техно","✈️ Чемодан","💬 UGC","🎬 Видео","📚 Гайды","👥 Интервью","🤖 Игры","🗣️ Новости","🎙 Подкасты","📝 Списки и инструкции","👀 Что делать","🩳 Шорты","💉 Аптечка","⚖️ Сравнятор","📒 Учебник","📦 Эмиграция","💬 UGC × Авто","💬 UGC × Безопасность","💬 UGC × Бизнес","💬 UGC × Город","💬 UGC × Дети","💬 UGC × Дневники трат","💬 UGC × Едакция","💬 UGC × Животные","💬 UGC × Инвестиции и Экономика","💬 UGC × Интернет","💬 UGC × Кто помогает","💬 UGC × Медицина","💬 UGC × Мозг","💬 UGC × Недвижимость","💬 UGC × Образование","💬 UGC × Поп-культура","💬 UGC × Право","💬 UGC × Спорт","💬 UGC × Статистика","💬 UGC × Техно","💬 UGC × Чемодан","💬 UGC × Видео","💬 UGC × Гайды","💬 UGC × Интервью","💬 UGC × Интерактивы","💬 UGC × Новости","💬 UGC × Подкасты","💬 UGC × Списки и инструкции","💬 UGC × Что делать","💬 UGC × Шорты","💬 UGC × Аптечка","💬 UGC × Сравнятор","💬 UGC × Учебник","💬 UGC × Эмиграция"];
+const RUBRICS=["ИД Лайфстайл","ИД Заботы","ИД Развлечения и хобби","ИД Отраслевые","Универсальная редакция","Креативная Студия","Подкасты и видео"];
 const COLS=[
   {id:"ama",name:"АМА + большие запуски"},
   {id:"s1",name:"Суперзакреп № 1"},
@@ -321,7 +384,7 @@ const MONTHS_G=["января","февраля","марта","апреля","м�
 const MONTHS_P=["январе","феврале","марте","апреле","мае","июне","июле","августе","сентябре","октябре","ноябре","декабре"];
 const WD={1:"понедельник",3:"среда",5:"пятница"};
 const CHECK='<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.2 8.6l3 3L12.8 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const LINK_DAYS=2;      // за сколько дней до ротации подсвечивать слот без ссылки
+const LINK_DAYS=1;      // за сколько дней до ротации подсвечивать слот без ссылки
 const MONTH_LIMIT=10;   // не больше слотов на одну редакцию в месяц
 const POLL_MS=20000;    // как часто подтягивать свежие данные
 
@@ -335,12 +398,14 @@ const TODAY=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
 const dayDiff=(a,b)=>Math.round((parse(a)-parse(b))/864e5);
 const human=s=>{const d=parse(s);return d.getUTCDate()+" "+MONTHS_G[d.getUTCMonth()]};
 const wday=s=>WD[parse(s).getUTCDay()]||"";
-const hue=s=>{const b=String(s||"").replace(/^.*×\s*/,"").replace(/^\S+\s+/,"");let h=0;for(const c of b)h=(h*31+c.codePointAt(0))%360;return h};
+const hue=s=>{const i=RUBRICS.indexOf(s);if(i>=0)return Math.round(i*360/RUBRICS.length+20)%360;let h=0;for(const c of String(s||""))h=(h*31+c.codePointAt(0))%360;return h};
 const chip=r=>r?`<span class="chip" style="--h:${hue(r)}">${esc(r)}</span>`:"";
 const isUrl=u=>/^https?:\/\//i.test(u||"");
 const slugOf=u=>{if(!u)return"";if(!isUrl(u))return u.trim();try{const p=new URL(u).pathname.replace(/^\/|\/$/g,"");return p||u}catch(e){return u}};
 const cellId=(date,col)=>date+"_"+col;
 const slugHTML=u=>esc(slugOf(u)).replace(/([\/\-_])/g,"$1<wbr>");
+const lastSlug=u=>{let p=String(u||"").trim();if(isUrl(p)){try{p=new URL(p).pathname}catch(e){}}const parts=p.replace(/\/+$/,"").split("/");return parts.pop()||p};
+const tgLink=c=>{const v=String(c||"").trim();const m=v.match(/^(?:https?:\/\/)?(?:t\.me\/|telegram\.me\/)?@?([A-Za-z][A-Za-z0-9_]{3,31})$/);return m?`<a class="tg" href="https://t.me/${m[1]}" target="_blank" rel="noopener">@${m[1]}</a>`:esc(v)};
 const fmtTime=t=>{if(!t)return"";const d=new Date(t);if(isNaN(d))return String(t).slice(0,10);return d.toLocaleDateString("ru-RU",{day:"numeric",month:"short"})+", "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})};
 function plural(n,a,b,c){const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c}
 
@@ -364,7 +429,7 @@ const S={
   q:quarterOf(TODAY), rubric:"", onlyFree:false, showPast:false,
   open:null, inboxTab:"new",
 };
-{const v=ls.get("zk-prefs",{});if(v.rubric)S.rubric=v.rubric;if(v.onlyFree)S.onlyFree=true}
+{const v=ls.get("zk-prefs",{});if(v.rubric&&RUBRICS.includes(v.rubric))S.rubric=v.rubric;if(v.onlyFree)S.onlyFree=true}
 function savePrefs(){ls.set("zk-prefs",{rubric:S.rubric,onlyFree:S.onlyFree})}
 
 const LIVE=(()=>{let d=parse(TODAY);for(let i=0;i<7;i++){if(WD[d.getUTCDay()])return iso(d);d=new Date(d.getTime()-864e5)}return TODAY})();
@@ -423,6 +488,8 @@ function applyState(st){
   renderAll();
 }
 
+S.shownMonths=1; // сколько месяцев квартала раскрыто
+
 // ---------- quarter tabs ----------
 function renderQuarters(){
   const list=[quarterOf(TODAY)];for(let i=0;i<4;i++)list.push(nextQ(list[list.length-1]));
@@ -431,7 +498,7 @@ function renderQuarters(){
 }
 function renderRubricFilter(){
   const sel=$("#fRubric");
-  sel.innerHTML=`<option value="">Все редакции</option>`+RUBRICS.map(r=>`<option${r===S.rubric?" selected":""}>${esc(r)}</option>`).join("");
+  sel.innerHTML=`<option value="">Все ИД и редакции</option>`+RUBRICS.map(r=>`<option${r===S.rubric?" selected":""}>${esc(r)}</option>`).join("");
   $("#fFree").checked=S.onlyFree; $("#fPast").checked=S.showPast;
 }
 $("#colHead").innerHTML=`<th class="dcol">Дата</th>`+COLS.map(c=>`<th>${esc(c.name)}</th>`).join("");
@@ -448,11 +515,11 @@ function cellHTML(date,col){
     if(pend.length){
       cls.push("hasreq");
       const r=pend[0];
-      body=`${chip(r.rubric)||'<span class="chip none">Редакция не указана</span>'}
+      body=`${chip(r.rubric)||'<span class="chip none">ИД или редакция не указаны</span>'}
         <div class="meta"><span class="flag req">${pend.length>1?pend.length+" заявки":"Заявка"}</span>${r.url?`<span class="slug">${slugHTML(r.url)}</span>`:"без ссылки"}</div>`;
       match=pend.some(p=>rubricMatch(p.rubric));
     }else{
-      body=`<span class="lbl">+ Свободно</span>`;
+      body=`<span class="lbl">+ Занять</span>`;
       match=!S.rubric;
     }
   }else{
@@ -484,12 +551,25 @@ function renderBoard(){
   const rows=[]; let month=-1;
   if(!S.ready){$("#rows").innerHTML=`<tr><td colspan="7"><div class="empty">Загружаю сетку…</div></td></tr>`;return}
   if(!dates.length){$("#rows").innerHTML=`<tr><td colspan="7"><div class="empty">В этом квартале не осталось дат.</div></td></tr>`;return}
-  for(const d of dates){
+  // показываем только первые S.shownMonths месяцев, остальное — по кнопке
+  const months=[...new Set(dates.map(d=>d.slice(0,7)))];
+  const vis=months.slice(0,S.shownMonths);
+  const shown=dates.filter(d=>vis.includes(d.slice(0,7)));
+  for(const d of shown){
     const m=parse(d).getUTCMonth();
     if(m!==month){month=m;rows.push(`<tr class="month"><td colspan="7"><span>${MONTHS[m][0].toUpperCase()+MONTHS[m].slice(1)}</span></td></tr>`)}
     const cls=d===LIVE?"live":(d<LIVE?"past":"");
     const tag=d===LIVE?`<span class="tag onair" title="Сейчас на главной"><i></i>ON AIR</span>`:(d===NEXT?`<span class="tag next" title="Следующая ротация">NEXT</span>`:"");
     rows.push(`<tr class="${cls}"><td class="dcol"><div class="date"><span class="d">${pad(parse(d).getUTCDate())}.${pad(m+1)}</span><span class="w">${wday(d)}</span>${tag}</div></td>${COLS.map(c=>`<td>${cellHTML(d,c.id)}</td>`).join("")}</tr>`);
+  }
+  if(months.length>vis.length){
+    const nm=months[vis.length], nd=dates.filter(d=>d.slice(0,7)===nm);
+    let free=0;for(const d of nd)for(const c of COLS)if(!S.grid.get(cellId(d,c.id)))free++;
+    const mn=MONTHS[parse(nm+"-01").getUTCMonth()], rest=months.length-vis.length;
+    rows.push(`<tr class="more"><td colspan="7"><div class="morebar">
+      <button class="morebtn" data-act="more"><b>${mn[0].toUpperCase()+mn.slice(1)}</b><span class="mf">${free} ${plural(free,"свободный слот","свободных слота","свободных слотов")}</span><span class="arr" aria-hidden="true">↓</span></button>
+      ${rest>1?`<button class="btn ghost small" data-act="allmonths">Показать весь квартал</button>`:""}
+    </div></td></tr>`);
   }
   $("#rows").innerHTML=rows.join("");
   $("#fPast").parentElement.title=hidden?`Скрыто прошедших дат: ${hidden}`:"";
@@ -513,7 +593,7 @@ function renderSummary(){
 function renderWho(){
   $("#who").innerHTML=S.isMod
     ?`<span class="role mod">Модератор</span><button class="btn ghost" data-act="logout">Выйти</button>`
-    :`<span class="role">Редактор</span><button class="btn ghost" data-act="login">Войти как модератор</button>`;
+    :`<span class="role">Редактор</span>`;
   let b="";
   if(!API_URL)b=`<div class="banner warn">Сетка еще не подключена к Google-таблице. Вставь адрес Apps Script в строку <code>API_URL</code> в начале скрипта.</div>`;
   else if(S.ok===false)b=`<div class="banner warn">Не получилось загрузить сетку. Обнови страницу. Если не помогло, напиши @oefeva.</div>`;
@@ -523,7 +603,7 @@ function renderWho(){
 function renderAll(){renderSummary();renderBoard();renderWho();renderPanel(false)}
 
 // ---------- panel ----------
-function openPanel(o){S.open=o;$("#panel").classList.add("on");$("#scrim").classList.add("on");$("#panel").setAttribute("aria-hidden","false");renderPanel(true);setTimeout(()=>{const f=$("#panel input[type=password]")||$("#panel .x");f&&f.focus()},60)}
+function openPanel(o){S.open=o;$("#panel").classList.add("on");$("#scrim").classList.add("on");$("#panel").setAttribute("aria-hidden","false");renderPanel(true);setTimeout(()=>{const f=$("#l-pass")||$("#panel .x");f&&f.focus()},60)}
 function closePanel(){S.open=null;$("#panel").classList.remove("on");$("#scrim").classList.remove("on");$("#panel").setAttribute("aria-hidden","true")}
 
 function reqCard(r,{withCell=false}={}){
@@ -545,9 +625,10 @@ function reqCard(r,{withCell=false}={}){
   return `<div class="rq ${r.status}">
     <div class="hd"><b>${esc(personName(r))}</b><span>${esc(fmtTime(r.createdAt))}</span><span class="st ${r.status}">${st}</span>${mine?`<span class="small">твоя</span>`:""}</div>
     ${withCell?`<div class="when">${esc(human(r.date))}, ${esc(wday(r.date))} · ${esc(COLNAME[r.col])}</div>`:""}
-    <div class="row" style="display:flex;gap:6px;flex-wrap:wrap">${chip(r.rubric)||'<span class="chip none">Редакция не указана</span>'}${r.important?'<span class="flag imp">дата важна</span>':""}</div>
+    <div class="row" style="display:flex;gap:6px;flex-wrap:wrap">${chip(r.rubric)||'<span class="chip none">ИД или редакция не указаны</span>'}${r.important?'<span class="flag imp">дата важна</span>':""}</div>
     ${r.url?(isUrl(r.url)?`<a class="slug" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>`:`<span class="slug">слаг: ${esc(r.url)}</span>`):`<span class="small" style="color:var(--warn)">Ссылки пока нет</span>`}
     ${r.note?`<div class="txt">${esc(r.note)}</div>`:""}
+    ${r.contact?`<div class="small">Контакт для связи: <b>${tgLink(r.contact)}</b></div>`:""}
     ${Array.isArray(r.edits)&&r.edits.length?`<div class="hist">${r.edits.map(e=>`<div><span>${esc(fmtTime(e.at))} · ${e.from?"ссылка заменена":"ссылка добавлена"}</span>${e.from?`<s class="muted">${esc(slugOf(e.from))}</s> → `:""}${esc(slugOf(e.to))}</div>`).join("")}</div>`:""}
     ${r.reply?`<div class="small muted">Ответ модератора: ${esc(r.reply)}</div>`:""}
     ${canAddLink?`<div class="inl"><input type="text" id="u-${r._id}" placeholder="${r.url?"Заменить ссылку или слаг":"Добавить ссылку или слаг"}" aria-label="Ссылка"><button class="btn small" data-act="seturl" data-r="${r._id}">Сохранить</button></div>`:""}
@@ -579,14 +660,14 @@ function renderCellPanel(full){
     if(g.important)flags.push(`<span class="flag imp">дата важна</span>`);
     if(g.pinned)flags.push(`<span class="flag ok">✓ закреплено в конфиге</span>`);
     if(!g.url&&diff>=0&&diff<=LINK_DAYS)flags.push(`<span class="flag warn">ротация скоро, ссылки нет</span>`);
-    info+=`<div class="sec"><h3>Сейчас в слоте</h3><div class="now ${g.state}${g.fixed?" fixed":""}">
-      <div class="row">${chip(g.rubric)||'<span class="chip none">Редакция не указана</span>'}${flags.join("")}</div>
-      ${g.url?(isUrl(g.url)?`<a class="url" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.url)}</a>`:`<span class="url">слаг: ${esc(g.url)}</span>`):`<span class="muted">Занято, ссылку еще не принесли</span>`}
+    info+=`<div class="sec"><h3>Сейчас в слоте</h3><div class="now ${g.state}${g.fixed?" fixed":""}${g.url?" copy":""}"${g.url?` data-act="copyslug" data-u="${esc(g.url)}" title="Нажми, чтобы скопировать слаг"`:""}>
+      <div class="row">${chip(g.rubric)||'<span class="chip none">ИД или редакция не указаны</span>'}${flags.join("")}</div>
+      ${g.url?(isUrl(g.url)?`<div class="urlrow"><span class="url">${esc(g.url)}</span><a class="open" data-act="open" href="${esc(g.url)}" target="_blank" rel="noopener">открыть ↗</a></div>`:`<span class="url">слаг: ${esc(g.url)}</span>`):`<span class="muted">Занято, ссылку еще не принесли</span>`}
       ${g.note?`<div>${esc(g.note)}</div>`:""}
       ${g.authorName?`<div class="small muted">По заявке: ${esc(g.authorName)}</div>`:""}
     </div></div>`;
   }else{
-    info+=`<div class="sec"><div class="now"><b>Слот свободен.</b><span class="muted small">${S.isMod?"Можно поставить материал сразу или дождаться заявки.":"Подай заявку: ссылку можно добавить позже, но до дня ротации."}</span></div></div>`;
+    info+=`<div class="sec"><div class="now"><b>Слот свободен</b><span class="muted small">${S.isMod?"Можно поставить материал сразу или дождаться заявки":"Подай заявку: ссылку можно добавить позже, но не позднее чем за сутки до закрепа"}</span></div></div>`;
   }
   const open=all.filter(r=>r.status==="new"), rest=all.filter(r=>r.status!=="new");
   if(open.length)info+=`<div class="sec"><h3>Заявки на рассмотрении · ${open.length}</h3><div class="ib">${open.map(r=>reqCard(r)).join("")}</div></div>`;
@@ -603,20 +684,20 @@ function renderCellPanel(full){
       <label class="chk"><input type="checkbox" id="m-fixed"${v.fixed?" checked":""}> Фикс: закреп привязан к дате, не переносить</label>
       <label class="chk"><input type="checkbox" id="m-pinned"${v.pinned?" checked":""}> Закреплено в конфиге clio-frontpage</label>
       <div class="acts"><button class="btn primary" type="submit">Сохранить слот</button>${g?`<button class="btn danger" type="button" data-act="free" data-id="${id}">Освободить</button>`:""}</div>
-      <p class="hint">Без ссылки слот считается занятым и подсвечивается красным за ${LINK_DAYS} дня до ротации.</p>
+      <p class="hint">Без ссылки слот считается занятым и подсвечивается красным за сутки до закрепа.</p>
     </form>`;
   }
   if(!S.isMod&&diff>=0&&API_URL){
     f+=`<form class="form sec" id="reqForm" autocomplete="off"><h3>${g?"Заявка на занятый слот":"Подать заявку"}</h3>
       ${g?`<p class="hint">Слот уже занят. Заявка уйдет модератору, и вы договоритесь.</p>`:""}
-      <label class="f"><span>Твое имя</span><input type="text" id="r-name" value="${esc(S.name)}" placeholder="Например: Маша Кузнецова" required></label>
-      <label class="f"><span>Редакция</span><select id="r-rubric" required><option value="">Выбери редакцию</option>${RUBRICS.map(r=>`<option${r===S.rubric?" selected":""}>${esc(r)}</option>`).join("")}</select></label>
+      <label class="f"><span>Издательский дом или редакция</span><select id="r-rubric" required><option value="">Выбери из списка</option>${RUBRICS.map(r=>`<option${r===S.rubric?" selected":""}>${esc(r)}</option>`).join("")}</select></label>
       <label class="f"><span>Ссылка или слаг</span><input type="text" id="r-url" placeholder="https://t-j.ru/… или слаг"></label>
       <label class="f"><span>Комментарий</span><textarea id="r-note" placeholder="Что за материал, когда выйдет"></textarea></label>
+      <label class="f"><span>Контакт для связи</span><input type="text" id="r-contact" value="${esc(ls.get("zk-contact",""))}" placeholder="Телеграм"></label>
       <label class="chk"><input type="checkbox" id="r-imp"> Дата принципиально важна</label>
       <div id="r-limit"></div>
       <div class="acts"><button class="btn primary" type="submit" id="r-submit">Отправить заявку</button></div>
-      <p class="hint">Материал нельзя закрепить в день выхода. Если ссылки пока нет, добавь ее в «Моих заявках» до дня ротации.</p>
+      <p class="hint">Если ссылки пока нет, добавь ее в «Моих заявках» не позднее чем за сутки до закрепа.</p>
     </form>`;
   }
   $("#pForm").innerHTML=f;
@@ -657,22 +738,22 @@ function renderInbox(full){
 }
 
 function renderRules(full){
-  $("#pKicker").textContent="Как это работает";
-  $("#pTitle").textContent="Правила закрепов";
+  $("#pKicker").textContent="";
+  $("#pTitle").textContent="Правила";
   $("#pInfo").innerHTML=`<div class="rules">
-    <p>Закреп — материал, зафиксированный на главной внутри конструкции two-cards-feed в конфиге clio-frontpage. Закрепляется каждый третий слот в первых трех two-cards-feed. Слоты меняются в понедельник, среду и пятницу.</p>
-    <p><b>Как занять слот.</b> Нажми на свободную ячейку, выбери редакцию и вставь ссылку или слаг, если материал еще не вышел.</p>
+    <h4>Расположение закрепов</h4>
+    <div class="schemes">
+      <figure class="scheme"><div class="pg"><i></i><i></i><i></i><i></i><i class="w hot"></i></div><figcaption>Суперзакрепы&nbsp;· <span class="nw">flow-cards-feed</span><br>Большая карточка во&nbsp;всю ширину</figcaption></figure>
+      <figure class="scheme"><div class="pg"><i></i><i></i><i class="hot"></i><i></i><i class="w"></i></div><figcaption>Слоты&nbsp;· <span class="nw">two-cards-feed</span><br>Каждая третья карточка</figcaption></figure>
+    </div>
+    <p><b>Ротация.</b> Закрепы на&nbsp;главной меняются в&nbsp;понедельник, среду и&nbsp;пятницу.</p>
+    <p><b>Как&nbsp;занять слот.</b> Нажми на&nbsp;свободную ячейку, выбери издательский дом или&nbsp;редакцию, вставь ссылку или&nbsp;слаг и&nbsp;оставь телеграм для&nbsp;связи.</p>
+    <h4>Важно</h4>
     <ul>
-      <li>Если ко дню ротации в заявке нет ссылки или слага, материал не закрепят.</li>
-      <li>Материал нельзя закрепить в день выхода: он задублируется в хронологическом потоке.</li>
-      <li>К дате закрепа материал должен быть опубликован или рассекречен в Персефоне для главной.</li>
-      <li>Одна редакция может занять не больше ${MONTH_LIMIT} слотов в месяц, считая заявки на рассмотрении.</li>
-      <li>Если дата принципиально важна, поставь галочку в заявке.</li>
-      <li>В редких случаях слот могут перенести на другой день.</li>
-      <li>Ячейки в черной рамке закреплены за датой и не переносятся.</li>
-      <li>При форс-мажоре редакция Новостей может занять чужой слот по договоренности с редакцией, чей это слот.</li>
+      <li><b>Занять слот без&nbsp;ссылки можно,</b> но&nbsp;не&nbsp;позднее чем&nbsp;за&nbsp;сутки до&nbsp;закрепа нужно принести активную ссылку на&nbsp;вышедший материал. Без&nbsp;нее слот будет освобожден.</li>
+      <li><b>Приоритет.</b> Закрепить можно любой материал, но&nbsp;в&nbsp;заявках отдавай предпочтение свежим текстам, событийке и&nbsp;оригинальным редакторским материалам.</li>
     </ul>
-    <p>По всем вопросам закрепов пиши <b>@oefeva</b> в телеграме.</p></div>`;
+    <p>По&nbsp;всем вопросам&nbsp;— <a class="tg" href="https://t.me/oefeva" target="_blank" rel="noopener"><b>@oefeva</b></a></p></div>`;
   if(full)$("#pForm").innerHTML="";
 }
 
@@ -681,7 +762,7 @@ function renderLogin(full){
   $("#pTitle").textContent="Вход для модератора";
   $("#pInfo").innerHTML="";
   if(full)$("#pForm").innerHTML=`<form class="form sec" id="loginForm" autocomplete="off">
-    <label class="f"><span>Пароль</span><input type="password" id="l-pass" autocomplete="current-password" required></label>
+    <label class="f"><span>Пароль</span><input type="text" id="l-pass" class="secret" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required></label>
     <div class="acts"><button class="btn primary" type="submit" id="l-submit">Войти</button></div>
     <p class="hint">Пароль запомнится в этом браузере. На чужом компьютере не забудь нажать «Выйти».</p>
   </form>`;
@@ -731,15 +812,14 @@ document.addEventListener("submit",async e=>{
   }
   if(f.id==="reqForm"){
     const id=S.open.id,[date,col]=id.split("_");
-    const name=val("r-name");if(!name){toast("Напиши свое имя");return}
     const rubric=$("#r-rubric").value;if(!rubric){toast("Выбери редакцию");return}
     if(!checkLimit()){toast(`Лимит: не больше ${MONTH_LIMIT} слотов в месяц на редакцию`);return}
-    const url=val("r-url"),note=val("r-note");
+    const url=val("r-url"),note=val("r-note"),contact=val("r-contact");
+    if(contact)ls.set("zk-contact",contact);
     if(!url&&!note){toast("Добавь ссылку, слаг или пару слов о материале");return}
-    S.name=name;ls.set("zk-name",name);
     const btn=$("#r-submit");btn.disabled=true;
     const ok=await run(async()=>{
-      const j=await api("createRequest",{doc:{date,col,rubric,url,note,important:$("#r-imp").checked,authorName:name}});
+      const j=await api("createRequest",{doc:{date,col,rubric,url,note,important:$("#r-imp").checked,authorName:rubric,contact}});
       S.tokens[j.id]=j.token;ls.set("zk-tokens",S.tokens);
     },"Заявка отправлена модератору");
     if(ok){renderAll();renderPanel(true)}else if(btn)btn.disabled=false;
@@ -753,18 +833,21 @@ document.addEventListener("click",e=>{
     if(el.classList.contains("cell")){
       const id=el.dataset.id,g=S.grid.get(id),p=pendingFor(id)[0];
       const u=(g&&g.url)||(!g&&p&&p.url)||"";
-      if(u&&navigator.clipboard)try{navigator.clipboard.writeText(slugOf(u)).catch(()=>{})}catch(err){}
+      if(u&&navigator.clipboard)try{navigator.clipboard.writeText(lastSlug(u)).catch(()=>{})}catch(err){}
     }
     openPanel({type:"cell",id:el.dataset.id});
   }
   else if(a==="close")closePanel();
+  else if(a==="copyslug"){const sl=lastSlug(el.dataset.u);try{navigator.clipboard.writeText(sl).then(()=>toast("Слаг скопирован: "+sl),()=>toast("Не получилось скопировать"))}catch(err){toast("Не получилось скопировать")}}
+  else if(a==="more"){S.shownMonths++;renderBoard()}
+  else if(a==="allmonths"){S.shownMonths=99;renderBoard()}
   else if(a==="theme")setTheme(isDark()?"light":"dark",true);
   else if(a==="inbox")openPanel({type:"inbox"});
   else if(a==="rules")openPanel({type:"rules"});
   else if(a==="login")openPanel({type:"login"});
   else if(a==="logout")logout();
   else if(a==="itab"){S.inboxTab=el.dataset.t;renderPanel(true)}
-  else if(a==="q"){const [y,q]=el.dataset.q.split("-Q").map(Number);S.q={y,q};renderQuarters();renderSummary();renderBoard()}
+  else if(a==="q"){const [y,q]=el.dataset.q.split("-Q").map(Number);S.q={y,q};S.shownMonths=1;renderQuarters();renderSummary();renderBoard()}
   else if(a==="accept")run(()=>api("accept",{rid,reply:val("re-"+rid)}),"Заявка принята, слот занят");
   else if(a==="reject")run(()=>api("reject",{rid,reply:val("re-"+rid)}),"Заявка отклонена");
   else if(a==="applyurl")run(()=>api("applyUrl",{rid}),"Ссылка в слоте обновлена");
@@ -789,7 +872,17 @@ paintThemeBtn();
 // ---------- boot ----------
 renderQuarters();renderRubricFilter();renderSummary();renderWho();
 load();
-{const p=ls.get("zk-pass",null);if(p&&API_URL)login(p,true)}
+// вход модератора по секретной ссылке: …/pinned/#mod-<пароль>
+function modFromHash(){
+  const h=location.hash||"";
+  if(!/^#mod-/i.test(h))return false;
+  let p="";try{p=decodeURIComponent(h.slice(5))}catch(e){p=h.slice(5)}
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  if(p&&API_URL)login(p,false);
+  return true;
+}
+window.addEventListener("hashchange",modFromHash);
+if(!modFromHash()){const p=ls.get("zk-pass",null);if(p&&API_URL)login(p,true)}
 setInterval(()=>{if(!document.hidden&&API_URL)load()},POLL_MS);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&API_URL)load()});
 })();
